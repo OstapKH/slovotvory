@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хто дав нам ці слова</title>
+<meta name="description" content="Які слова справді дали українській мові письменники — з перевіркою за джерелами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Перевірка популярних добірок «хто вигадав українські слова»</p>
+    <h1>Хто справді дав нам ці слова?</h1>
+    <p class="lead" id="lead">Більшість слів, які соцмережі приписують класикам, етимологічний словник показує давнішими за самих письменників.</p>
+    <div class="poster" id="poster" aria-label="Усі слова з довідника"></div>
+    <p class="key"><span class="k yes">підтверджено</span><span class="k part">приписують, але доказів мало</span><span class="k no">міф</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="tally" id="tally" aria-label="Підсумок"></section>
+
+  <section class="controls" aria-label="Пошук і фільтри">
+    <label class="search"><span>Пошук за словом або письменником</span>
+      <input id="q" type="search" placeholder="мрія, Франко, футбол…" autocomplete="off">
+    </label>
+    <div class="row">
+      <div class="chips" id="chips" role="group" aria-label="Рівень доказів">
+        <button type="button" data-v="all" aria-pressed="true">Усі</button>
+        <button type="button" data-v="yes" aria-pressed="false">Підтверджено</button>
+        <button type="button" data-v="part" aria-pressed="false">Сумнівно</button>
+        <button type="button" data-v="no" aria-pressed="false">Міфи</button>
+      </div>
+      <label class="pick"><span>Письменник</span>
+        <select id="w"><option value="">Усі письменники</option></select>
+      </label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="list" class="list" aria-label="Письменники і слова"></section>
+
+  <section class="method" id="method">
+    <h2>Як перевірено</h2>
+    <p>Кожне приписування звірено з двома видами джерел. Перше — «Етимологічний словник української мови» (ЕСУМ): якщо він виводить слово з праслов'янського кореня або фіксує його задовго до письменника, приписування позначено як міф. Друге — наукові статті, які прямо називають автора слова.</p>
+    <ul class="levels">
+      <li><span class="k yes">Підтверджено</span> джерело називає автора і подає доказ: твір, рік, перше вживання.</li>
+      <li><span class="k part">Приписують, але доказів мало</span> науковець називає автора без доказів, або джерела суперечать одне одному.</li>
+      <li><span class="k no">Міф</span> твердження є лише в популярних добірках, або етимологічний словник показує, що слово старше за письменника.</li>
+    </ul>
+    <p>«Автор слова» тут означає того, хто його створив або першим увів у літературну мову. Що слово є в творах письменника, ще не доводить, що він його вигадав.</p>
+    <p>Багато підтверджених слів — авторські новотвори: науковці показують, що слово створив письменник, але воно лишилося в його творах. Такі записи мають позначку «до словників не ввійшло», якщо джерело про це пише. Біля кожного запису є посилання на джерела з номером сторінки, де його вдалося встановити, а повний опис кожного джерела є в списку нижче (наведіть курсор на посилання, щоб побачити його).</p>
+  </section>
+
+  <section class="sources" id="sources">
+    <h2>Джерела</h2>
+    <ol id="srclist"></ol>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
