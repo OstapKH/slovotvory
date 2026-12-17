@@ -94,7 +94,12 @@ $("poster").addEventListener("click", () => {
 
 $("srclist").innerHTML = srcIds.map(k =>
   `<li id="src-${k}">${esc(D.sources[k].t)}. <a href="${esc(D.sources[k].u)}">${esc(D.sources[k].u)}</a></li>`).join("");
-$("foot").innerHTML = `<p>Перевірено ${esc(D.checked)}. Дані лежать у файлі data.js: щоб додати слово, допишіть його з джерелом.</p><p>Знайшли раніше вживання або нове джерело? Варто оновити відповідний запис.</p>`;
+// На телефоні плакат згорнутий: кнопка розгортає всі слова
+$("more").addEventListener("click", e => {
+  const open = $("poster").classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", open);
+  e.currentTarget.textContent = open ? "Згорнути" : "Показати всі слова";
+});
 
 render();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
